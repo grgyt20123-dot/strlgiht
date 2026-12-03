@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082444">
+  <title>Terms of Service — Starlight | Verified All-in-One Discord Bot</title>
+  <meta name="description" content="Terms of Service for Starlight, your verified all-in-one Discord bot for moderation, server protection, tickets, and community tools.">
+  <link rel="icon" type="image/gif" href="logo.gif">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            script: ['Courgette', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            xmas: {
+              bg: '#071b33',
+              midnight: '#0a2647',
+              surface: '#0f2f54',
+              card: '#133863',
+              crimson: '#e11d48',
+              crimsonBright: '#ff2e4c',
+              snow: '#ffffff',
+              frost: '#e6f2ff',
+              muted: '#bfd4eb',
+              gold: '#fbbf24',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #071b33;
+      --surface: #0f2f54;
+      --crimson: #e11d48;
+      --crimson-bright: #ff2e4c;
+      --snow: #ffffff;
+      --gold: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at 50% 10%, #0d325c 0%, #071b33 58%, #041020 100%);
+      color: var(--snow);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #041020; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(225, 29, 72, 0.5);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 46, 76, 0.85); }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff 0%, #fda4af 45%, #ff2e4c 78%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tilt-card {
+      position: relative;
+      background: linear-gradient(150deg, rgba(19, 56, 99, 0.85), rgba(7, 27, 51, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 1.25rem;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 46, 76, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover {
+      border-color: rgba(255, 46, 76, 0.5);
+      box-shadow: 0 20px 50px rgba(2, 11, 24, 0.65), 0 0 30px rgba(225, 29, 72, 0.18);
+    }
+    .tilt-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-xmas-crimsonBright selection:text-white">
+
+  <!-- INTERACTIVE SNOWFALL & TWINKLING STARS CANVAS -->
+  <canvas id="snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- STICKY GLASSMORPHIC NAVBAR -->
+  <header class="sticky top-0 z-40 bg-xmas-bg/85 backdrop-blur-xl border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <!-- Brand with logo.gif -->
+      <a href="starlight_discord_bot_website.html#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-xmas-crimson to-xmas-crimsonBright border border-white/30 flex items-center justify-center overflow-hidden shadow-[0_0_25px_rgba(225,29,72,0.45)] group-hover:scale-105 transition-transform">
+          <img src="logo.gif" alt="Starlight Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-sans text-lg sm:text-xl font-black tracking-wider text-white">STARLIGHT</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#5865F2] text-white text-[10px] font-extrabold tracking-wide shadow">
+            ✓ VERIFIED
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-xmas-muted">
+        <a href="starlight_discord_bot_website.html#home" class="hover:text-white transition-colors">Home</a>
+        <a href="starlight_discord_bot_website.html#features" class="hover:text-white transition-colors">Features</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-white font-bold">Terms of Service</a>
+      </nav>
+
+      <!-- Add to Discord -->
+      <div class="flex items-center gap-3">
+        <a href="https://discord.com/oauth2/authorize?client_id=1569379388427079691" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-xmas-crimson to-xmas-crimsonBright text-white text-xs font-extrabold hover:-translate-y-0.5 shadow-[0_0_25px_rgba(225,29,72,0.5)] border border-white/25 transition-all">
+          Add to Discord ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 py-14 sm:py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Hero Header -->
+      <div class="text-center mb-12 reveal">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-xmas-surface/90 border border-white/20 text-xs font-bold text-xmas-gold mb-5 shadow-lg">
+          <img src="logo.gif" alt="Starlight" class="w-4 h-4 rounded-sm object-cover">
+          <span>Verified All-in-One Discord Bot</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+          Terms of <span class="gradient-text">Service</span>
+        </h1>
+        <p class="text-xmas-muted text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Please read these terms carefully before inviting or using <strong class="text-white">Starlight</strong> in your Discord community or accessing our web dashboard.
+        </p>
+        <div class="mt-4 inline-block px-3.5 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-xmas-frost">
+          Effective Date: December 3, 2026
+        </div>
+      </div>
+
+      <!-- Quick Table of Contents -->
+      <div class="tilt-card p-5 sm:p-6 mb-8 reveal">
+        <div class="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.2em] text-xmas-gold mb-3">
+          <img src="logo.gif" alt="Starlight" class="w-4 h-4 rounded object-cover">
+          <span>Quick Navigation</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs font-semibold text-xmas-frost">
+          <a href="#acceptance" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">1. Acceptance of Terms</a>
+          <a href="#acceptable-use" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">2. Acceptable Use</a>
+          <a href="#server-responsibility" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">3. Server Admin Responsibilities</a>
+          <a href="#availability" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">4. Availability & Changes</a>
+          <a href="#liability" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">5. Limitation of Liability</a>
+          <a href="#termination" class="px-3 py-2 rounded-lg bg-xmas-bg/70 hover:bg-xmas-crimson/25 border border-white/10 transition-colors">6. Termination & Contact</a>
+        </div>
+      </div>
+
+      <!-- Terms Sections -->
+      <div class="space-y-6">
+
+        <!-- Section 1 -->
+        <section id="acceptance" class="tilt-card p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-xmas-crimson/25 border border-white/20 p-1.5 flex items-center justify-center shrink-0">
+              <img src="logo.gif" alt="Starlight" class="w-full h-full object-contain rounded">
+            </div>
+            <h2 class="text-xl font-bold text-white">1. Acceptance of Terms</h2>
+          </div>
+          <p class="text-sm text-xmas-muted leading-relaxed">
+            By inviting Starlight to a Discord server, interacting with its slash commands, or signing in to the Starlight dashboard, you agree to be bound by these Terms of Service as well as Discord's <strong class="text-white">Terms of Service</strong> and <strong class="text-white">Community Guidelines</strong>. If you do not agree with these terms, please discontinue use and remove Starlight from your server.
+          </p>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="acceptable-use" class="tilt-card p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-xmas-crimson/25 border border-white/20 p-1.5 flex items-center justify-center shrink-0">
+              <img src="logo.gif" alt="Starlight" class="w-full h-full object-contain rounded">
+            </div>
+            <h2 class="text-xl font-bold text-white">2. Acceptable Use</h2>
+          </div>
+          <p class="text-sm text-xmas-muted leading-relaxed mb-4">
+            Starlight is built to keep Discord communities safe, welcoming, and well-organized. You agree <strong class="text-white">not</strong> to:
+          </p>
+          <ul class="space-y-2.5 text-sm text-xmas-frost">
+            <li class="flex items-start gap-2.5">
+              <img src="logo.gif" alt="" class="w-4 h-4 mt-1 rounded-sm shrink-0">
+              <span>Use Starlight to harass, spam, raid, nuke, or disrupt any Discord server or user.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <img src="logo.gif" alt="" class="w-4 h-4 mt-1 rounded-sm shrink-0">
+              <span>Exploit bugs, rate limits, command loops, or API vulnerabilities to degrade Starlight's stability.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <img src="logo.gif" alt="" class="w-4 h-4 mt-1 rounded-sm shrink-0">
+              <span>Use Starlight in communities dedicated to illegal activity, malware distribution, or violations of Discord's Trust & Safety policies.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <img src="logo.gif" alt="" class="w-4 h-4 mt-1 rounded-sm shrink-0">
+              <span>Attempt to reverse-engineer, scrape, or resell Starlight's services without explicit written permission.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="server-responsibility" class="tilt-card p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-xmas-crimson/25 border border-white/20 p-1.5 flex items-center justify-center shrink-0">
+              <img src="logo.gif" alt="Starlight" class="w-full h-full object-contain rounded">
+            </div>
+            <h2 class="text-xl font-bold text-white">3. Server Administrator Responsibilities</h2>
+          </div>
+          <p class="text-sm text-xmas-muted leading-relaxed mb-3">
+            Server owners and administrators are solely responsible for configuring Starlight's permissions, role hierarchy, moderation rules, and automated protection thresholds within their servers.
+          </p>
+          <p class="text-sm text-xmas-muted leading-relaxed">
+            Ensure that only trusted staff members have access to Starlight's administrative commands and dashboard controls. Starlight is not responsible for unintended moderation actions resulting from misconfigured server rules or compromised staff accounts.
+          </p>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="availability" class="tilt-card p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-xmas-crimson/25 border border-white/20 p-1.5 flex items-center justify-center shrink-0">
+              <img src="logo.gif" alt="Starlight" class="w-full h-full object-contain rounded">
+            </div>
+            <h2 class="text-xl font-bold text-white">4. Service Availability & Updates</h2>
+          </div>
+          <p class="text-sm text-xmas-muted leading-relaxed">
+            While we strive for continuous uptime across all shards, Starlight is provided on an <strong class="text-white">"as-is" and "as-available"</strong> basis. We may update, modify, add, or temporarily suspend features (including seasonal events, music, or dashboard tools) for maintenance or upgrades at any time without prior notice.
+          </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="liability" class="tilt-card p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-xmas-crimson/25 border border-white/20 p-1.5 flex items-center justify-center shrink-0">
+              <img src="logo.gif" alt="Starlight" class="w-full h-full object-contain rounded">
+            </div>
+            <h2 class="text-xl font-bold text-white">5. Intellectual Property & Limitation of Liability</h2>
+          </div>
+          <p class="text-sm text-xmas-muted leading-relaxed mb-3">
+            All Starlight branding, artwork, code, and website assets remain the property of the Starlight development team. Starlight is an independent verified Discord application and is not affiliated with or endorsed by Discord Inc.
+          </p>
+          <p class="text-sm text-xmas-muted leading-relaxed">
+            To the maximum extent permitted by law, Starlight and its developers shall not be liable for any indirect, incidental, or consequential damages, loss of server data, or service interruptions arising from your use of the bot.
+          </p>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="termination" class="tilt-card p-6 sm:p-8 reveal bg-[radial-gradient(circle_at_top_right,rgba(225,29,72,0.22),transparent_65%)]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <img src="logo.gif" alt="Starlight" class="w-6 h-6 rounded object-cover">
+                <h2 class="text-xl font-bold text-white">6. Termination & Support</h2>
+              </div>
+              <p class="text-sm text-xmas-muted leading-relaxed">
+                We reserve the right to restrict or blacklist users or servers that violate these terms or abuse Starlight. Need assistance or have questions about these terms?
+              </p>
+            </div>
+            <a href="https://discord.gg/ZfuaywKZN" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-xmas-crimson to-xmas-crimsonBright text-white font-extrabold text-xs hover:-translate-y-0.5 shadow-[0_10px_25px_rgba(225,29,72,0.45)] border border-white/25 transition-all shrink-0">
+              Join Support Server ↗
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/15 py-10 px-4 relative z-10 bg-[#041020]/90">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-xmas-muted">
+      <a href="starlight_discord_bot_website.html" class="flex items-center gap-2.5 font-black tracking-[0.15em] text-white text-sm">
+        <img src="logo.gif" alt="Starlight Logo" class="w-6 h-6 rounded-md object-cover">
+        <span>STARLIGHT</span>
+      </a>
+      <p>© 2026 Starlight · Verified All-in-One Discord Bot.</p>
+      <div class="flex items-center gap-5">
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-white font-semibold">Terms of Service</a>
+        <a href="https://discord.gg/ZfuaywKZN" target="_blank" rel="noopener noreferrer" class="text-xmas-gold hover:underline">Support Server ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Snowfall & Twinkling Stars Canvas
+    (() => {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let w = 0, h = 0;
+      const flakes = [];
+      const sparkles = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      for (let i = 0; i < 80; i++) {
+        flakes.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 3 + 1.2,
+          vy: Math.random() * 1 + 0.4,
+          vx: (Math.random() - 0.5) * 0.45,
+          o: Math.random() * 0.6 + 0.25
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        sparkles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2 + 1,
+          phase: Math.random() * Math.PI * 2,
+          color: i % 2 === 0 ? '#fbbf24' : '#ffffff'
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          const dx = mouse.x - f.x;
+          const dy = mouse.y - f.y;
+          if (Math.hypot(dx, dy) < 110) f.x -= dx * 0.015;
+          if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.o})`;
+          ctx.fill();
+        }
+        for (const s of sparkles) {
+          s.phase += 0.05;
+          const alpha = 0.2 + Math.abs(Math.sin(s.phase)) * 0.65;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      animate();
+    })();
+
+    // Spotlight on Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
